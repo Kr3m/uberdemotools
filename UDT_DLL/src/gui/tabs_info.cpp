@@ -692,7 +692,7 @@ struct FileResultSource : public SearchResultSource
 
 	virtual const std::vector<TableColumn>& GetColumns()
 	{
-		static const std::vector<TableColumn> columns = { { "File Name", 380.0f, NULL }, { "Cuts", 40.0f, NULL }, { "Patterns", 180.0f, NULL } };
+		static const std::vector<TableColumn> columns = { { "File Name", 270.0f, NULL }, { "Cuts", 40.0f, NULL }, { "Patterns", 290.0f, NULL } };
 		return columns;
 	}
 
@@ -729,7 +729,7 @@ struct CutResultSource : public SearchResultSource
 	{
 		static const std::vector<TableColumn> columns =
 		{
-			{ "File Name", 330.0f, NULL }, { "GS", 40.0f, GameStateToolTip }, { "Start", 50.0f, NULL }, { "End", 50.0f, NULL }, { "Patterns", 130.0f, NULL }
+			{ "File Name", 230.0f, NULL }, { "GS", 40.0f, GameStateToolTip }, { "Start", 50.0f, NULL }, { "End", 50.0f, NULL }, { "Patterns", 230.0f, NULL }
 		};
 		return columns;
 	}

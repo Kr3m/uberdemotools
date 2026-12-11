@@ -388,7 +388,7 @@ void DrawPatternSearchTab(App& app)
 		"In other words, it will use every chat message to look for matches."
 		"\n\nExample of cut section merging: suppose we have 2 matches, the first at 1:27 and the second at 1:30 with "
 		"start and end time offsets 10 and 8. "
-		"UDT will create 2 cut sections: 1:17-1:35 and 1:20-1:38, which then get merged into 1: 1:17-1:38.");
+		"UDT will create 2 cut sections: 1:17-1:35 and 1:20-1:38, which then get merged into one: 1:17-1:38.");
 }
 
 

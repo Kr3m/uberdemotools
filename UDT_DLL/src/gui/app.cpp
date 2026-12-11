@@ -1113,7 +1113,8 @@ void App::Draw()
 	const float scale = ImGui::GetFontSize() / 13.0f;
 	const float spacing = ImGui::GetStyle().ItemSpacing.y;
 	const float logHeight = 130.0f * scale;
-	const float progressHeight = ImGui::GetTextLineHeightWithSpacing() * 2.0f + ImGui::GetFrameHeightWithSpacing();
+	const float separatorHeight = ImGui::GetTextLineHeight() + 2.0f * ImGui::GetStyle().SeparatorTextPadding.y + spacing;
+	const float progressHeight = separatorHeight + ImGui::GetTextLineHeightWithSpacing() + ImGui::GetFrameHeight();
 	const float statusHeight = ImGui::GetTextLineHeight();
 	const float bottomHeight = logHeight + statusHeight + 2.0f * spacing + (_jobRunning ? progressHeight + spacing : 0.0f);
 	const float topHeight = std::max(ImGui::GetContentRegionAvail().y - bottomHeight, 100.0f);
