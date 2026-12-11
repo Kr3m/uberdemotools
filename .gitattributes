@@ -3,3 +3,12 @@
 
 # Unix line endings for all shell scripts
 *.sh text eol=lf
+
+# Unix line endings for the Python tools and the project workflow files (AIProjectManager)
+*.py text eol=lf
+CLAUDE.md text eol=lf
+hank.md text eol=lf
+taskmanager.md text eol=lf
+response.md text eol=lf
+changes.md text eol=lf
+claude-notes/** text eol=lf
