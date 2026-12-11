@@ -33,17 +33,13 @@ bool VirtualMemoryDecommitAndRelease(void* address, uptr /*byteCount*/)
 
 
 #include <sys/mman.h>
-#include <fcntl.h>
 
 
 void* VirtualMemoryReserve(uptr byteCount)
 {
+	// This must not use a file descriptor per reservation: the usual limit is 1024 per process.
 	// "some implementations require fd to be -1 if MAP_ANONYMOUS is specified, and portable applications should ensure this."
-	// void* const address = mmap(NULL, (size_t)byteCount, PROT_NONE, MAP_ANONYMOUS, -1, 0);
-	// @NOTE: Unfortunately, the code above didn't work on the Linux I tried it on...
-
-	const int fd = open("/dev/zero", O_RDWR);
-	void* const address = mmap(NULL, (size_t)byteCount, PROT_NONE, MAP_PRIVATE | MAP_FILE, fd, 0);
+	void* const address = mmap(NULL, (size_t)byteCount, PROT_NONE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
 	if(address == MAP_FAILED)
 	{
 		return NULL;

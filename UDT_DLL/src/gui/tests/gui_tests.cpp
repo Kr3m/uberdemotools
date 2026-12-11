@@ -673,8 +673,18 @@ int wmain(int argc, wchar_t** argv)
 
 #else
 
+#include <sys/resource.h>
+
 int main(int argc, char** argv)
 {
+	// The usual limit is 1024, but some shells have a much higher one that hides leaks.
+	rlimit limit;
+	if(getrlimit(RLIMIT_NOFILE, &limit) == 0)
+	{
+		limit.rlim_cur = 64;
+		setrlimit(RLIMIT_NOFILE, &limit);
+	}
+
 	return RunWithPaths(argc - 1, argc > 1 ? argv[1] : "", argc > 2 ? argv[2] : "");
 }
 
