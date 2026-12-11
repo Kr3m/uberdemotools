@@ -164,6 +164,7 @@ void udtParserPlugInStats::StartDemoAnalysis()
 	_followedClientNumber = -1;
 	_disableStatsOverrides = false;
 	_lastMatchEndTime = UDT_S32_MIN;
+	memset(_playerIndices, 0xFF, sizeof(_playerIndices)); // Stats that come before the scores must not use the previous demo's client numbers.
 	ClearStats();
 }
 

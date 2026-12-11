@@ -340,6 +340,13 @@ static bool HasSameStats(const DemoData& a, const DemoData& b)
 			{
 				return false;
 			}
+			for(size_t k = 0; k < playersA[j].Fields.size(); ++k)
+			{
+				if(playersA[j].Fields[k].IntegerValue != playersB[j].Fields[k].IntegerValue)
+				{
+					return false;
+				}
+			}
 		}
 	}
 
