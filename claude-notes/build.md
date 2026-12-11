@@ -21,6 +21,7 @@
 
 ## Gotchas
 
+- The shell of an automated session can allow far more open files (524288) than a normal terminal (1024). Test with `ulimit -Sn 1024`.
 - MinGW: the flavor of the compiler is `-posix`, for `std::thread`. `--exclude-libs,ALL` keeps `UDT.dll` from exporting libgcc's functions,
   which breaks the programs that link with it.
 - premake's makefiles don't make resource files wait for the output folder. The override of `pchRules` fixes that.

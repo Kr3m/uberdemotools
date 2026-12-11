@@ -20,6 +20,7 @@ FIX: Gamestate analyzer: Quake Live clan name extraction logic was always active
 FIX: Gamestate analyzer: corrupted gamestates are rejected
 FIX: Stats analyzer: stats coming before the first scores were given to players based on the previous demo
 FIX: Linux: worker threads were joined twice and timed joins could return right away
+FIX: Linux: jobs with many demos could crash because every memory reservation used up a file descriptor
 FIX: Mid-air analyzer: Quake Live entity gravity always evaluated to 800
 FIX: Captures analyzer: QL/OSP captures never had the FirstPersonPlayer/DemoTaker flags set
 FIX: Captures analyzer: QL captures were not found when the player had a clan name

@@ -20,7 +20,8 @@ and the commit log; the area notes have the detail. `tools/docs/md2pdf.py change
 - **Windows builds from Linux:** `UDT_DLL/premake/lin_win_gmake_mingw.sh` makes all the Windows programs on your Linux computer.
 - **Tests:** `gui_tests` checks the GUI's analysis, searches, cuts and conversions with your demo files.
 - **Fixed on the way:** the test suite crashed on Linux. Damage and weapon stats could go to the wrong player when several demos were analyzed
-  together. On Linux, worker threads were joined twice.
+  together. On Linux, worker threads were joined twice, and searching or cutting
+  many demos crashed.
 - What to review is in `claude-notes/01-status.md`, under *Decisions to review* and *Not checked*.
 
 ## Outside the numbered steps

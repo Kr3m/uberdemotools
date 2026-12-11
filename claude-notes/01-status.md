@@ -21,7 +21,8 @@ hand-over between sessions: a new session reads `CLAUDE.md`, then this.
 |---|---|---|
 | 1 | Remove the C# GUI and libcurl? | Yes, once the new GUI has been used for a while |
 | 2 | Compare the Windows program with the official release using REA? It has to be downloaded first | Only if something seems to behave differently |
-| 3 | Bring the automatic updater back? | No: it would replace this GUI with the official C# one |
+| 3 | Cut matches whose start is missing from the demo from the beginning of the demo? No demo is written for them now | Yes |
+| 4 | Bring the automatic updater back? | No: it would replace this GUI with the official C# one |
 
 ## Decisions to review
 
@@ -52,5 +53,7 @@ hand-over between sessions: a new session reads `CLAUDE.md`, then this.
   `gui_tests` passes on Linux and, with wine, on Windows, with the 156 demos of `demo_files`.
 - 2026-12-11: both programs were used by hand on a virtual display. On Linux: all tabs, folder scan, file browser, search, chat rule, cut by
   time, JSON export, drag and drop, Exit. With wine: folder scan, stats, settings, file browser.
+- 2026-12-11: Kr3m's first run crashed in a search (file descriptor leak, fixed). Checked again with copies of 70 of their Quake Live demos and a
+  limit of 1024 open files: analysis, search and cut work.
 - 2026-12-11, REA: `UDT_GUI.exe` only needs DLLs that come with Windows, has its icon, ASLR and DEP, and imports no networking library. The Linux
   program has PIE, full RELRO, a stack protector and no run path.
