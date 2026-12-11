@@ -18,7 +18,8 @@ newoption {
 		{ "win_win_mingw_gcc", "Host: Windows, Target: Windows, Toolchain: MinGW + GCC" },
 		{ "win_win_ninja_zig", "Host: Windows, Target: Windows, Toolchain: Ninja + Zig" },
 		{ "win_lin_ninja_zig", "Host: Windows, Target: Linux,   Toolchain: Ninja + Zig" },
-		{ "lin_lin_gmake_gcc", "Host: Linux,   Target: Linux,   Toolchain: gmake + GCC" }
+		{ "lin_lin_gmake_gcc", "Host: Linux,   Target: Linux,   Toolchain: gmake + GCC" },
+		{ "lin_win_gmake_mingw", "Host: Linux,   Target: Windows, Toolchain: gmake + MinGW-w64 GCC" }
 	}
 }
 
@@ -42,6 +43,10 @@ local presets = {
 	["lin_lin_gmake_gcc"] = {
 		toolset = "gcc",
 		folder  = "lin_lin_gmake_gcc"
+	},
+	["lin_win_gmake_mingw"] = {
+		toolset = "gcc",
+		folder  = "lin_win_gmake_mingw"
 	}
 }
 
@@ -110,6 +115,21 @@ if preset_name == "win_win_ninja_zig" or preset_name == "win_lin_ninja_zig" then
 	if premake.tools.gcc and premake.tools.gcc.libraryDirectories then
 		premake.tools.gcc.libraryDirectories.architecture.x86_64 = {}
 	end
+end
+
+-- The "posix" flavor of the compiler is the one that always has support for std::thread and std::mutex.
+if preset_name == "lin_win_gmake_mingw" then
+	local function mingw_gettoolname(cfg, tool)
+		local prefix = "x86_64-w64-mingw32-"
+		if tool == "cc"  then return prefix .. "gcc-posix" end
+		if tool == "cxx" then return prefix .. "g++-posix" end
+		if tool == "ld"  then return prefix .. "g++-posix" end
+		if tool == "ar"  then return prefix .. "ar" end
+		if tool == "rc"  then return prefix .. "windres" end
+		return nil
+	end
+
+	premake.tools.gcc.gettoolname = mingw_gettoolname
 end
 
 local function GetAction()
@@ -216,7 +236,7 @@ local function ApplyProjectSettings(optionsSet)
 
 	filter "system:windows"
 		defines { "WIN32" }
-		links { "Winmm", "Shlwapi" }
+		links { "winmm", "shlwapi" }
 
 	filter "action:vs*"
 		linkoptions { "/ignore:4006" } -- Winmm + Shlwapi = warning 4006 guaranteed
@@ -341,6 +361,11 @@ workspace "UDT"
 	platforms { "x64" }
 	configurations { "Debug", "Release" }
 
+	if preset_name == "lin_win_gmake_mingw" then
+		system "windows"
+		linkoptions { "-static", "-Wl,--exclude-libs,ALL" } -- No dependency on the DLLs of MinGW. The second option keeps UDT.dll from exporting their functions.
+	end
+
 	project "UDT"
 	
 		kind "SharedLib"
@@ -433,7 +458,7 @@ workspace "UDT"
 		files { path_src_core.."/viewer/*.hpp" }
 		ApplyProjectSettings( { executable=true } )
 		filter "system:windows"
-			links { "D3D11", "Gdi32" }
+			links { "d3d11", "gdi32" }
 		filter "toolset:gcc or clang"
 			symbols "On"
 		filter "toolset:msc"
@@ -451,6 +476,54 @@ workspace "UDT"
 			ApplyProjectSettings( { executable=true } )
 
 	end
+
+	-- The GUI's parts that don't need a window, shared with gui_tests.
+	local gui_core_files = {
+		path_src_core.."/gui/config.cpp",
+		path_src_core.."/gui/demos.cpp",
+		path_src_core.."/gui/files.cpp",
+		path_src_core.."/gui/quotes.cpp",
+		path_src_core.."/gui/steam.cpp",
+		path_src_core.."/gui/text.cpp",
+		path_src_core.."/gui/core.hpp"
+	}
+
+	project "UDT_GUI"
+
+		kind "WindowedApp"
+		defines { "UDT_CREATE_DLL" }
+		files { gui_core_files }
+		files { path_src_core.."/gui/*.cpp" }
+		files { path_src_core.."/gui/*.hpp" }
+		files { path_src_core.."/gui/imgui/*.cpp" }
+		files { path_src_core.."/gui/imgui/*.h" }
+		removefiles { path_src_core.."/gui/imgui/imgui_impl_glfw.cpp" } -- Included by platform_glfw.cpp.
+		ApplyProjectSettings( { executable=true } )
+		filter { }
+		includedirs { path_src_core.."/viewer" } -- For the GLFW header.
+		postbuildcommands { "{COPYFILE} %{wks.location}/../../../viewer_data/deja_vu_sans.ttf %{cfg.targetdir}/deja_vu_sans.ttf" }
+		filter "system:windows"
+			removefiles { path_src_core.."/gui/imgui/imgui_impl_opengl3.cpp" }
+			files { path_src_core.."/viewer/icon/UDT.rc" }
+			links { "d3d11", "d3dcompiler", "dwmapi", "gdi32", "imm32", "ole32", "shell32" }
+		filter "system:not windows"
+			removefiles { path_src_core.."/gui/imgui/imgui_impl_dx11.cpp" }
+			removefiles { path_src_core.."/gui/imgui/imgui_impl_win32.cpp" }
+			links { "dl" }
+		filter { }
+
+	project "gui_tests"
+
+		kind "ConsoleApp"
+		defines { "UDT_CREATE_DLL" }
+		files { gui_core_files }
+		files { path_src_core.."/gui/tests/*.cpp" }
+		ApplyProjectSettings( { executable=true } )
+		filter { }
+		includedirs { path_src_core.."/gui" }
+		filter "system:windows"
+			links { "ole32", "shell32" }
+		filter { }
 
 	project "viewer_data_gen"
 
@@ -490,6 +563,13 @@ local function GMakeOverride(base, prj, cfg)
 		_p("SHELLTYPE := windows")
 	end
 end
+
+-- premake doesn't make the resource files wait for the creation of the output folder, which breaks parallel builds.
+premake.override(premake.modules.gmake.cpp, "pchRules", function(base, ...)
+	base(...)
+	_p("$(RESOURCES): | prebuild")
+	_p("")
+end)
 
 if preset_name == "win_win_mingw_gcc" then
 	premake.override(premake.modules.gmake, "header", GMakeOverride)

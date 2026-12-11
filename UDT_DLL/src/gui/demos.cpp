@@ -99,6 +99,66 @@ std::string GetProtocolDescription(u32 protocol)
 	return (firstDigit == std::string::npos ? extension : extension.substr(firstDigit)) + " (" + list.Descriptions[protocol] + ")";
 }
 
+bool IsProtocolWritable(u32 protocol)
+{
+	const u32 flags = GetProtocolFlags(protocol);
+
+	return flags != 0 && (flags & (u32)udtProtocolFlags::ReadOnly) == 0;
+}
+
+std::vector<std::string> GetProtocolExtensions(u32 flags)
+{
+	std::vector<std::string> extensions;
+	udtProtocolList list;
+	memset(&list, 0, sizeof(list));
+	if(udtGetProtocolList(&list) == (s32)udtErrorCode::None)
+	{
+		for(u32 i = 0; i < list.Count; ++i)
+		{
+			if(flags == 0 || (list.Flags[i] & flags) != 0)
+			{
+				extensions.push_back(list.Extensions[i]);
+			}
+		}
+	}
+
+	return extensions;
+}
+
+int FindBestGroup(const std::vector<StatsGroup>& groups, int fieldIndex)
+{
+	const StatsField* bestField = NULL;
+	int bestIndex = -1;
+	int fieldCount = 0;
+	for(size_t i = 0; i < groups.size(); ++i)
+	{
+		const StatsField* const field = groups[i].FindField(fieldIndex);
+		if(field == NULL)
+		{
+			continue;
+		}
+
+		if(field->ComparisonMode == (u32)udtStatsCompMode::NeitherWins)
+		{
+			return -1;
+		}
+
+		++fieldCount;
+		const bool biggerWins = field->ComparisonMode == (u32)udtStatsCompMode::BiggerWins;
+		if(bestField == NULL || (biggerWins ? field->IntegerValue > bestField->IntegerValue : field->IntegerValue < bestField->IntegerValue))
+		{
+			bestField = field;
+			bestIndex = (int)i;
+		}
+		else if(field->IntegerValue == bestField->IntegerValue)
+		{
+			bestIndex = -1;
+		}
+	}
+
+	return fieldCount > 1 ? bestIndex : -1;
+}
+
 bool CanConvertDemo(u32 outputProtocol, u32 inputProtocol)
 {
 	if(outputProtocol == (u32)udtProtocol::Dm68)
@@ -1441,28 +1501,43 @@ bool SplitDemo(const JobSettings& job, const std::string& filePath)
 	return CheckResult(job, "split the demo", errorCode);
 }
 
-bool CutDemoByTime(const JobSettings& job, const TimeCut& cut)
+static bool CompareCuts(const CutRange& a, const CutRange& b)
 {
+	return a.GameStateIndex != b.GameStateIndex ? a.GameStateIndex < b.GameStateIndex : a.StartTimeMs < b.StartTimeMs;
+}
+
+bool CutDemoByTimes(const JobSettings& job, const std::string& filePath, const std::vector<CutRange>& cuts, u32 fileOffset, int gameStateIndex)
+{
+	if(cuts.empty())
+	{
+		return true;
+	}
+
 	udtParserContext* const context = udtCreateContext();
 	if(context == NULL)
 	{
 		return false;
 	}
 
-	udtCut item;
-	memset(&item, 0, sizeof(item));
-	item.StartTimeMs = cut.StartTimeMs;
-	item.EndTimeMs = cut.EndTimeMs;
-	item.GameStateIndex = cut.GameStateIndex;
+	std::vector<CutRange> sortedCuts = cuts;
+	std::stable_sort(sortedCuts.begin(), sortedCuts.end(), &CompareCuts);
+	std::vector<udtCut> items(sortedCuts.size());
+	memset(&items[0], 0, items.size() * sizeof(udtCut));
+	for(size_t i = 0; i < items.size(); ++i)
+	{
+		items[i].GameStateIndex = sortedCuts[i].GameStateIndex;
+		items[i].StartTimeMs = sortedCuts[i].StartTimeMs;
+		items[i].EndTimeMs = sortedCuts[i].EndTimeMs;
+	}
 	udtCutByTimeArg cutArg;
 	memset(&cutArg, 0, sizeof(cutArg));
-	cutArg.Cuts = &item;
-	cutArg.CutCount = 1;
+	cutArg.Cuts = &items[0];
+	cutArg.CutCount = (u32)items.size();
 
 	udtParseArg parseArg = CreateParseArg(job);
-	parseArg.FileOffset = cut.FileOffset;
-	parseArg.GameStateIndex = cut.GameStateIndex;
-	const s32 errorCode = udtCutDemoFileByTime(context, &parseArg, &cutArg, cut.FilePath.c_str());
+	parseArg.FileOffset = fileOffset;
+	parseArg.GameStateIndex = gameStateIndex;
+	const s32 errorCode = udtCutDemoFileByTime(context, &parseArg, &cutArg, filePath.c_str());
 	udtDestroyContext(context);
 
 	return CheckResult(job, "cut the demo", errorCode);

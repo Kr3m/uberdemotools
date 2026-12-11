@@ -278,7 +278,15 @@ struct Demo
 std::vector<std::string> GetStringArray(udtStringArray::Id arrayId);
 std::string GetProtocolDescription(u32 protocol);
 bool        IsWolfensteinProtocol(u32 protocol);
+bool        IsProtocolWritable(u32 protocol);
 bool        CanConvertDemo(u32 outputProtocol, u32 inputProtocol);
+
+// With the dot. The flags are udtProtocolFlags bits and 0 gets all protocols.
+std::vector<std::string> GetProtocolExtensions(u32 flags);
+
+// Returns the index of the group that has the best value for the field
+// or -1 if no group is strictly better than all the others.
+int FindBestGroup(const std::vector<StatsGroup>& groups, int fieldIndex);
 
 struct CalculatorInput
 {
@@ -348,16 +356,15 @@ bool ExportDemosToJSON(const JobSettings& job, const std::vector<std::string>& f
 bool MergeDemos(const JobSettings& job, const std::vector<std::string>& filePaths);
 bool SplitDemo(const JobSettings& job, const std::string& filePath);
 
-struct TimeCut
+struct CutRange
 {
-	std::string FilePath;
-	u32 FileOffset;
 	int GameStateIndex;
 	int StartTimeMs;
 	int EndTimeMs;
 };
 
-bool CutDemoByTime(const JobSettings& job, const TimeCut& cut);
+// The file offset is that of the gamestate message to start reading from, which must be the one with that index.
+bool CutDemoByTimes(const JobSettings& job, const std::string& filePath, const std::vector<CutRange>& cuts, u32 fileOffset = 0, int gameStateIndex = 0);
 
 
 //
