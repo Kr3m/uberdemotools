@@ -107,7 +107,13 @@ bool udtThread::Join()
 #if defined(UDT_WINDOWS)
 	return WaitForSingleObject((HANDLE)_threadhandle, INFINITE) == WAIT_OBJECT_0;
 #else
-	return pthread_join(*(pthread_t*)_threadhandle, NULL) == 0;
+	const bool success = pthread_join(*(pthread_t*)_threadhandle, NULL) == 0;
+	if(success)
+	{
+		Release(); // Joining the same thread twice is undefined behavior.
+	}
+
+	return success;
 #endif
 }
 
@@ -129,9 +135,22 @@ bool udtThread::TimedJoin(u32 timeoutMs)
 	{
 		return false;
 	}
-	ts.tv_nsec += (long)timeoutMs * (long)1000000;
+	ts.tv_sec += (time_t)(timeoutMs / 1000);
+	ts.tv_nsec += (long)(timeoutMs % 1000) * (long)1000000;
+	if(ts.tv_nsec >= 1000000000L)
+	{
+		// The call fails right away when this isn't in range.
+		ts.tv_sec += 1;
+		ts.tv_nsec -= 1000000000L;
+	}
 
-	return pthread_timedjoin_np(*(pthread_t*)_threadhandle, NULL, &ts) == 0;
+	const bool success = pthread_timedjoin_np(*(pthread_t*)_threadhandle, NULL, &ts) == 0;
+	if(success)
+	{
+		Release(); // Joining the same thread twice is undefined behavior.
+	}
+
+	return success;
 
 #else
 
