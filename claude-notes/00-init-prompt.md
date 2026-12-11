@@ -11,7 +11,7 @@ Commit: no
 
 ## What this is
 
-uberdemotools is <one paragraph>.
+uberdemotools (UDT) is a set of tools for analyzing, cutting, converting, modifying and viewing Quake 3, Quake Live and Return to Castle Wolfenstein demo files.
 
 ## Do this now
 
@@ -28,4 +28,4 @@ uberdemotools is <one paragraph>.
 
 | Step | Prompt | Closes when |
 |---|---|---|
-| 2 | `02-prompt-<name>.md` | <what a check shows> |
+| 2 | `02-prompt-imgui-gui.md` | `UDT_GUI` builds for Linux and Windows, `gui_tests` passes, and Kr3m has tested and merged it |

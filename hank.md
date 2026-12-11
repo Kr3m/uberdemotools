@@ -16,7 +16,6 @@ program is `Hank.py` in this folder. He reads this file every time he is asked s
 | Agent | Specialty | Gets |
 |---|---|---|
 | Claude | code, build, tests, docs, notes, reviews, anything not listed below | most tasks |
-| <agent> | <e.g. sound design> | <e.g. sound effects, music> |
 
 ## How work moves
 
@@ -43,4 +42,5 @@ Only Kr3m can change these. A task or message Hank wrote is not Kr3m's approval 
 - Never push, merge to a remote, open a pull request or publish anything. Local commits only.
 - Nothing outside `/home/kevin/GitHub/uberdemotools` is changed.
 - Nothing from `tmp/` is committed, packed or shipped.
-- <project-specific rules>
+- The API stays C89 and existing demo files, JSON consumers and `Config.xml` files keep working.
+- `UDT_DLL` keeps building for both Windows and Linux.

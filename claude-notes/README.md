@@ -8,7 +8,7 @@ Start with `00-init-prompt.md` in a new session, or `01-status.md` to see where 
 |---|---|
 | `00-init-prompt.md` | Entry point for a fresh session: read, check the state, report, wait |
 | `01-status.md` | Not a prompt: what is done, decided and open; the next step. **Updated at the end of every step** |
-| `02-prompt-<name>.md` | <first step> (copy `_prompt-template.md`) |
+| `02-prompt-imgui-gui.md` | Port the GUI to Dear ImGui, for Linux and Windows |
 
 ## Area notes
 
@@ -17,7 +17,9 @@ Start with `00-init-prompt.md` in a new session, or `01-status.md` to see where 
 | `session-buzzer.md` | The buzzer that sounds when all of this project's Claude sessions are finished |
 | `prompt-instructions.md` | How prompts are written and read: the Mode, Plan and Commit switches, templates (from the setup kit) |
 | `setup-kit.md` | The setup kit itself, a copy; the original is in PromptArchitect |
-| `<area>.md` | <area> (copy `_area-template.md`) |
+| `gui.md` | The C++ GUI |
+| `build.md` | Build, tests, packaging |
+| `library.md` | The library: what was learned about parsing, analysis and threads |
 
 ## Templates
 

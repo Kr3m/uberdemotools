@@ -3,7 +3,7 @@
 How to write prompts for Claude Code on uberdemotools. The agent reads this file too.
 
 ## 1. What a prompt never needs
-"Read CLAUDE.md first", the branch, "build, test, lint", "commit, don't push", "update the docs / notes", the security review steps, the compatibility checklist. `CLAUDE.md` makes these mandatory. **Do** name the area (<areas from the Area index>) so the agent opens the right notes.
+"Read CLAUDE.md first", the branch, "build, test, lint", "commit, don't push", "update the docs / notes", the security review steps, the compatibility checklist. `CLAUDE.md` makes these mandatory. **Do** name the area (GUI, build, library, command-line tools, viewer) so the agent opens the right notes.
 
 ## 2. Header switches
 | Switch | Values | Meaning |
@@ -14,8 +14,8 @@ How to write prompts for Claude Code on uberdemotools. The agent reads this file
 
 | The task… | Mode | Plan |
 |---|---|---|
-| adds or changes a boundary (<surfaces, stored formats, protocol, config options, permissions, outside calls>) | full | first |
-| changes core rules (<e.g. scoring, physics, pricing, permissions>) | full | first |
+| adds or changes a boundary (the API, command-line options, demo and JSON output, config options, outside calls) | full | first |
+| changes core rules (demo parsing, cutting, protocol conversion, stats) | full | first |
 | adds behaviour inside an existing surface | full | go |
 | fixes a bug with no new inputs or formats | light | go |
 | changes visuals, layout, wording, ordering | light | go |
@@ -40,7 +40,7 @@ Commit: …        (only when "no")
 ## Where to look           hints, exact error messages, logs, screenshots with one line each
 ## Done when               checks you can verify yourself
 ```
-Only the goal line is required. Describe behaviour, not code. Edge cases worth listing: <project-specific: empty / maximum values, offline or unconfigured services, old saves / demos / data, each platform, each role, small screens, mid-game reconnects>.
+Only the goal line is required. Describe behaviour, not code. Edge cases worth listing: truncated and corrupted demos, several gamestates, each protocol and mod, batches with several threads, Windows and Linux, old config files.
 
 ## 4. Templates
 
@@ -88,7 +88,7 @@ Mode: light
 <Change> in <screen / page / menu / HUD element>.
 
 - Now: … / Wanted: … / Keep: …
-- Check at: <sizes / resolutions / platforms / aspect ratios>.
+- Check at: 800x600, 1024x768, a high-DPI display; Linux and Windows.
 ```
 
 ### New surface (endpoint, command, cvar, flag, API function, message)
@@ -154,7 +154,7 @@ Refactor <area>: <goal>. No behaviour change: existing tests and manual checks p
 ```
 Mode: full
 
-Run the dependency part of the security review now: <audit commands> and the security releases of <runtime / engine / framework>. Fix what applies.
+Run the dependency part of the security review now: compare the vendored code (Dear ImGui, NanoVG, stb, the GLFW header) with the latest releases and their security fixes. Fix what applies.
 ```
 
 ### Investigation
@@ -191,9 +191,9 @@ Before saying go, check: boundary changes and compatibility, anything stored, an
 
 ## 7. Prompt for Claude chat: rough idea → prompt
 ```
-You write implementation prompts for Claude Code working on uberdemotools, <one-line description: kind of project, languages, platforms>. The project's CLAUDE.md already holds the standing rules (branch, build, tests, lint, security review, compatibility checklist, docs, notes, commit): never repeat them.
+You write implementation prompts for Claude Code working on uberdemotools, Quake 3, Quake Live and RtCW demo tools: a C++11 library with a C89 API, command-line tools, a viewer and a GUI, for Windows and Linux. The project's CLAUDE.md already holds the standing rules (branch, build, tests, lint, security review, compatibility checklist, docs, notes, commit): never repeat them.
 
-Turn my idea into a prompt: header `Mode:` (full for anything that adds or changes a surface, a stored or exchanged format, permissions, input from outside, or an outside call, or that touches <core rules>; light for bug fixes, visuals, wording, docs) and `Plan: first` for full tasks that add a boundary change; a one-sentence goal naming the area and outcome; then, only where they have content: Why / What it should do (numbered, user's side, with edge cases) / Must not change / Decisions already made / Open questions / Where to look / Done when.
+Turn my idea into a prompt: header `Mode:` (full for anything that adds or changes a surface, a stored or exchanged format, permissions, input from outside, or an outside call, or that touches demo parsing, cutting, conversion or stats; light for bug fixes, visuals, wording, docs) and `Plan: first` for full tasks that add a boundary change; a one-sentence goal naming the area and outcome; then, only where they have content: Why / What it should do (numbered, user's side, with edge cases) / Must not change / Decisions already made / Open questions / Where to look / Done when.
 
 Describe behaviour, not code; don't invent file or function names; put real open choices under Open questions; keep it under 400 words.
 
