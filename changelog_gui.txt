@@ -1,3 +1,15 @@
+0.8.0 (DD.MM.202X)
+ADD: Linux support: the GUI was rewritten in C++ with Dear ImGui and no longer needs the .NET Framework on Windows
+ADD: More of the info tables can be sorted by clicking on a column's header
+ADD: Custom team names are shown in the match stats
+CHG: The settings file is compatible with that of the previous versions
+CHG: Files and folders are picked with the GUI's own file browser
+CHG: The best stats are colored instead of bold
+CHG: The conversion to .dm_90 was replaced by the one to .dm_91
+REM: The automatic updater: "Check for Update" opens the releases page in the web browser
+REM: Shortcuts (.lnk) are no longer resolved
+FIX: Damage and weapon stats could be given to the wrong player when analyzing several demos
+
 0.7.3 (DD.MM.202X)
 ADD: Support for RtCW (dm_57, dm_58, dm_59, dm_60) with OSP and RtcwPro mods
 ADD: Grenade and Panzerfaust support for the mid-air pattern

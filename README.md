@@ -35,7 +35,8 @@ The project is currently comprised of 4 parts:
 
 1. A shared library, `UDT_DLL`, with a C89 compatible interface, written in C++. Supported OSes: Windows, Linux
 2. A set of command-line tools, written in C++. Supported OSes: Windows, Linux
-3. A GUI application, `UDT_GUI`, written in C#. Supported OSes: Windows only (requires the .NET Framework)
+3. A GUI application, `UDT_GUI`, written in C++ with [Dear ImGui](https://github.com/ocornut/imgui). Supported OSes: Windows, Linux  
+The previous version, written in C#, is still in the `UDT_GUI` folder. Supported OSes: Windows only (requires the .NET Framework)
 4. A 2D demo viewer for Q3 and QL, `UDT_viewer`, written in C++. Supported OSes: Windows, Linux
 
 Overview of the binaries
@@ -50,7 +51,8 @@ Overview of the binaries
 | UDT_json        | Application<br>C++ | Windows Linux |  | Command-line application for exporting analysis data to JSON files (one per demo file) |
 | UDT_captures    | Application<br>C++ | Windows Linux |  | Command-line application for exporting a sorted list of all flag captures from the demo recorder to a single JSON file |
 | UDT_converter   | Application<br>C++ | Windows Linux |  | Command-line application for converting demos to a different protocol version |
-| UDT_GUI         | Application<br>C#  | Windows       | [.NET Framework 4.0 Client Profile](http://www.microsoft.com/en-us/download/details.aspx?id=24872) | GUI application for demo analysis, information display, cutting by time or various patterns, time-shifting, merging, conversions, etc |
+| UDT_GUI         | Application<br>C++ | Windows Linux | Windows:<br>Direct3D 11<br>Linux:<br>GLFW 3.2+, OpenGL 3.0+ | GUI application for demo analysis, information display, cutting by time or various patterns, time-shifting, merging, conversions, etc |
+| UDT_GUI (old)   | Application<br>C#  | Windows       | [.NET Framework 4.0 Client Profile](http://www.microsoft.com/en-us/download/details.aspx?id=24872) | GUI application for demo analysis, information display, cutting by time or various patterns, time-shifting, merging, conversions, etc |
 | UDT_viewer      | Application<br>C++ | Windows Linux | Windows:<br>Direct3D 11<br>Linux:<br>GLFW 3.0+ | A 2D demo viewer for Q3 and QL that can generate heat maps |
 | viewer_map_gen  | Application<br>C++ | Windows Linux |  | Command-line application for generating the 2D viewer's map images and coordinates from .bsp files |
 
@@ -84,10 +86,12 @@ The command-line tools have no third-party dependencies.
 For Windows users: `UDT_GUI`, `UDT_cutter` and `UDT_viewer` need to be able to read and write to config files right next to them.  
 It is therefore recommended to put all the binaries in a new folder with read and write access (i.e. not in `Program Files` nor `Program Files (x86)`).
 
-`UDT_GUI` requires [**.NET Framework 4.0 Client Profile**](http://www.microsoft.com/en-us/download/details.aspx?id=24872) at a minimum to run.  
+On Linux, `UDT_GUI` uses the `Config.xml` next to it when there is one. Otherwise, it's `~/.config/udt/Config.xml`.
+
+The C# version of `UDT_GUI` requires [**.NET Framework 4.0 Client Profile**](http://www.microsoft.com/en-us/download/details.aspx?id=24872) at a minimum to run.  
 If you have **Windows 8** or later, then you should have it pre-installed with the OS unless you changed system settings.
 
-`UDT_viewer` requires Direct3D 11 on Windows and GLFW 3 on Linux.
+`UDT_viewer` and the C++ version of `UDT_GUI` require Direct3D 11 on Windows and GLFW 3 on Linux.
 
 Project Origin
 --------------

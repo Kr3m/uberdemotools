@@ -1,6 +1,6 @@
 # [UDT](https://github.com/mightycow/uberdemotools) - Uber Demo Tools
 
-## Building the library, CLI tools and viewer
+## Building the library, CLI tools, viewer and GUI
 
 This is all done through scripts that you can invoke from your command prompt or shell.
 
@@ -25,13 +25,20 @@ For each toolchain, there is a single script that handles the following duties:
 | Windows | Linux | Ninja + Zig | `win_lin_ninja_zig.cmd` | `win_lin_ninja_zig` | Clang |
 | WSL | Linux | gmake + GCC | `wsl_lin_gmake_gcc.cmd` | `lin_lin_gmake_gcc` | |
 | Linux | Linux | gmake + GCC | `lin_lin_gmake_gcc.sh` | `lin_lin_gmake_gcc` | |
+| Linux | Windows | gmake + MinGW-w64 GCC | `lin_win_gmake_mingw.sh` | `lin_win_gmake_mingw` | Debian/Ubuntu package: `g++-mingw-w64-x86-64` |
 
 Notes:
 
 * You can generate makefiles for earlier versions of Visual C++ with Premake but the compilation script will not work because `vswhere.exe` only exists since Visual Studio 2017.
 * I recommend WinLibs as a good MinGW + GCC distribution. It's a drop-in replacement for TDM64-GCC, whose last release is from 2021.
+* On Linux, run the scripts from their folder: `cd UDT_DLL/premake && bash lin_lin_gmake_gcc.sh`
+* On Linux, `UDT_GUI` and `UDT_viewer` load GLFW 3 at run-time (Debian/Ubuntu package: `libglfw3`). It isn't needed for building.
+* `UDT_GUI` needs `deja_vu_sans.ttf` next to it. The build copies it there.
+* `gui_tests` tests the parts of `UDT_GUI` that don't need a window: `gui_tests ../demo_files some_empty_folder`
 
-## Building the Windows GUI application
+## Building the old Windows GUI application (C#)
+
+It is being replaced by the C++ `UDT_GUI` built by the scripts above.
 
 You'll need Visual C# **2022** or later installed.
 

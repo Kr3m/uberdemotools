@@ -13,6 +13,9 @@ Test() {
 	PickTarget
 	pushd ../.bin/$UDT_TOOLCHAIN/x64/$UDT_TARGET
 	./tests
+	UDT_TEMP="$(mktemp -d)"
+	./gui_tests ../../../../../demo_files "$UDT_TEMP"
+	rm -r "$UDT_TEMP"
 	popd
 }
 
