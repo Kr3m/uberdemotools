@@ -5,7 +5,7 @@
 #if defined(UDT_WINDOWS)
 
 
-#include <Windows.h>
+#include <windows.h>
 
 
 /*

@@ -13,8 +13,8 @@
 
 #if defined(UDT_WINDOWS)
 
-#include <Windows.h>
-#include <Shlwapi.h>
+#include <windows.h>
+#include <shlwapi.h>
 
 static void CreateTempDir(char* dir, const char* name)
 {

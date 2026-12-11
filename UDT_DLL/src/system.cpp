@@ -5,7 +5,7 @@
 #if defined(UDT_WINDOWS) && !(defined(__MINGW32__) || defined (__MINGW64__))
 
 
-#include <Windows.h>
+#include <windows.h>
 
 
 bool GetProcessorCoreCount(u32& coreCount)

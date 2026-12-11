@@ -15,7 +15,7 @@
 #endif
 
 #if defined(UDT_WINDOWS)
-#	include <Windows.h>
+#	include <windows.h>
 #	include "glad/gl.h"
 #	include "GLFW/glfw3.h"
 #else

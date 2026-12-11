@@ -4,7 +4,7 @@
 #include "api_helpers.hpp"
 
 #if defined(UDT_MSVC) && defined(UDT_WINDOWS)
-#	include <Windows.h> // IsDebuggerPresent, __debugbreak
+#	include <windows.h> // IsDebuggerPresent, __debugbreak
 #endif
 
 #if defined(UDT_MSVC)

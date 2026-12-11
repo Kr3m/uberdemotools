@@ -13,9 +13,9 @@
 #include "nanovg/nanovg.h"
 
 #define WIN32_LEAN_AND_MEAN
-#include <Windows.h>
-#include <Windowsx.h>
-#include <Shellapi.h>
+#include <windows.h>
+#include <windowsx.h>
+#include <shellapi.h>
 #include <d3d11.h>
 #include <assert.h>
 #include <math.h>

@@ -5,7 +5,7 @@
 #if defined(_WIN32)
 
 
-#include <Windows.h>
+#include <windows.h>
 
 
 void* VirtualMemoryReserve(uptr byteCount)

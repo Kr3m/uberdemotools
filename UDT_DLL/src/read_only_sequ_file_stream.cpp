@@ -11,7 +11,7 @@
 #include "assert_or_fatal.hpp"
 #include "utils.hpp"
 
-#include <Windows.h>
+#include <windows.h>
 
 
 #define BLOCK_SIZE  (128*1024)

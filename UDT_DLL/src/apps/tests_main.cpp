@@ -7,7 +7,7 @@
 #include <exception>
 #include <stdexcept>
 #if defined(UDT_WINDOWS)
-#include <Windows.h>
+#include <windows.h>
 #endif
 #if defined(__linux__)
 #include "linux/signals.hpp"

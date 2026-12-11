@@ -897,7 +897,7 @@ void udtString::RemoveEmCharacter(udtString& result)
 
 #if defined(UDT_WINDOWS)
 
-#include <Windows.h>
+#include <windows.h>
 
 // Includes the terminating character in the count.
 static u32 UTF8toUTF16_GetCharCount(const char* utf8String)

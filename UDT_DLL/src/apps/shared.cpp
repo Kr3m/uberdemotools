@@ -5,7 +5,7 @@
 #if defined(UDT_WINDOWS)
 #	include "thread_local_allocators.hpp"
 #	include "scoped_stack_allocator.hpp"
-#	include <Windows.h>
+#	include <windows.h>
 #else
 #	include "linux/signals.hpp"
 #	include <sys/resource.h>

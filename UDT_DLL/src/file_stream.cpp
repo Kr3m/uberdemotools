@@ -7,7 +7,7 @@
 #include "scoped_stack_allocator.hpp"
 #include "thread_local_allocators.hpp"
 
-#include <Windows.h>
+#include <windows.h>
 
 static const wchar_t* const stdioFileOpenModes[udtFileOpenMode::Count] =
 {
