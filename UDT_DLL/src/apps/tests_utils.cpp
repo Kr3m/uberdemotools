@@ -24,9 +24,9 @@ static void CreateTempDir(char* dir, const char* name)
 	CreateDirectoryA(dir, NULL);
 }
 
-static void GetAbsoluteDirPath(char* dir, const char* relPath)
+static void GetAbsoluteDirPath(char* dir, size_t dirSize, const char* relPath)
 {
-	GetFullPathNameA(relPath, 1024, dir, NULL);
+	GetFullPathNameA(relPath, (DWORD)dirSize, dir, NULL);
 }
 
 void SetCD(const char* dirPath)
@@ -56,6 +56,8 @@ bool IsDebuggerAttached()
 
 #else
 
+#include <limits.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
 #include <sys/stat.h>
@@ -72,9 +74,15 @@ static void CreateTempDir(char* dir, const char* name)
 	mkdir(dir, S_IRWXU);
 }
 
-static void GetAbsoluteDirPath(char* dir, const char* relPath)
+static void GetAbsoluteDirPath(char* dir, size_t dirSize, const char* relPath)
 {
-	realpath(relPath, dir);
+	// realpath requires a buffer of at least PATH_MAX bytes and glibc's fortified version aborts otherwise
+	char fullPath[PATH_MAX];
+	if(realpath(relPath, fullPath) == NULL)
+	{
+		fullPath[0] = '\0';
+	}
+	snprintf(dir, dirSize, "%s", fullPath);
 }
 
 void SetCD(const char* dirPath)
@@ -279,8 +287,8 @@ void InitContext(const char* repoPath)
 	{
 		repoPath = "../../../../..";
 	}
-	char repoDir[512];
-	GetAbsoluteDirPath(repoDir, repoPath);
+	char repoDir[1024];
+	GetAbsoluteDirPath(repoDir, sizeof(repoDir), repoPath);
 	sprintf(ctx.DemoDir, "%s/demo_files", repoDir);
 
 	CreateTempDir(ctx.InTempDir.Path, "udt_in");
